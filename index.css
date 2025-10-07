@@ -23,9 +23,6 @@ body {
   line-height: 1.7;
   color: var(--text-color);
   background-color: var(--light-color);
-  background-image: url('https://images.unsplash.com/photo-1564244242692-a1b278121544?q=80&w=2960&auto=format&fit=crop');
-  background-attachment: fixed;
-  background-size: cover;
 }
 
 h1, h2, h3 {
@@ -54,18 +51,7 @@ p {
 
 .content-section {
     padding: 6rem 0;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.content-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.bg-light {
-  background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(250, 249, 246, 0.95);
 }
 
 .section-title {
@@ -133,6 +119,7 @@ p {
   color: var(--accent-color);
   text-decoration: none;
   font-weight: 700;
+  z-index: 1002;
 }
 
 .nav-links {
@@ -242,6 +229,10 @@ p {
 }
 
 /* Gallery Section */
+#gallery {
+    background-color: var(--light-color); /* Ensure gallery has a solid background */
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -323,6 +314,104 @@ p {
 }
 
 
+/* Mobile Navigation Styles */
+.nav-toggle {
+    display: none;
+    position: relative;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.nav-toggle span {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--light-color);
+    border-radius: 3px;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+#navbar.scrolled .nav-toggle span {
+    background-color: var(--dark-color);
+}
+
+.hamburger-top {
+    top: 0;
+    transform-origin: center;
+}
+
+.hamburger-middle {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hamburger-bottom {
+    bottom: 0;
+    transform-origin: center;
+}
+
+.nav-toggle.open span {
+    background-color: var(--dark-color);
+}
+
+.nav-toggle.open .hamburger-top {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.nav-toggle.open .hamburger-middle {
+    opacity: 0;
+}
+
+.nav-toggle.open .hamburger-bottom {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+.mobile-nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(250, 249, 246, 0.98);
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.4s;
+    visibility: hidden;
+}
+
+.mobile-nav-container.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mobile-nav-link {
+    font-family: var(--heading-font);
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    color: var(--dark-color);
+    text-decoration: none;
+    padding: 1.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+    color: var(--accent-color);
+}
+
+
 /* Responsive Styles */
 @media (max-width: 768px) {
   h1 {
@@ -333,7 +422,11 @@ p {
   }
   
   .nav-links {
-    display: none; /* Simplificando para el ejemplo, se podría agregar un menú de hamburguesa */
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
   }
   
   .about-container {
